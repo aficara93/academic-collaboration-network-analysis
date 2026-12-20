@@ -8,7 +8,7 @@ This package accompanies the manuscript “Structural and Predictive Analysis of
 
 - Python 3.10 or later (offline checks run with Python 3.12).
 - NetworkX 3.2.1 and scikit-learn 1.7.0; remaining Python dependencies are listed in `requirements.txt`.
-- For graph database tasks: Neo4j DBMS 5.12.0, Graph Data Science 2.5.2, Neo4j Python driver 5.14.0 and Graph Data Science Python client 1.8 (confirmed on the original Python 3.10 environment). The fresh synthetic database run is not yet independently verified; see VALIDATION.md.
+- For graph database tasks: Neo4j DBMS 5.12.0, Graph Data Science 2.5.2, Neo4j Python driver 5.14.0 and Graph Data Science Python client 1.8 (confirmed on the original Python 3.10 environment). The synthetic database workflow was successfully tested on the specified Neo4j/GDS environment; see VALIDATION.md.
 - Use a new virtual environment if convenient. Install with `python -m pip install -r requirements.txt`; for Neo4j tasks, use `python -m pip install -r requirements-neo4j.txt`. Do not replace the GDS 2.5.2 plugin with a newer version when reproducing the manuscript.
 
 All commands below are run from the root of this package. The default database name is `neo4j`. Database scripts accept `--uri`, `--user` and `--database` where applicable. Passwords are prompted, or can be supplied through the local NEO4J_PASSWORD environment variable; do not commit a password or shell history. Use a separate, empty DBMS for the demo, not the original institutional database.
@@ -109,4 +109,4 @@ Use `--check-only` to validate the input snapshots without training models. Clas
 
 Two repetitions are suggested for a quick example; they are not the protocol reported in the manuscript. For actual reproduction use the complete authorised dataset, the documented software/configurations and 30 runs, where applicable. Mean and sample standard deviation summaries are computed from the per-run results. Louvain and multithreaded GDS operations may not reproduce the identical community IDs or tied rank order on a rebuilt graph. A relationship-level split can retain links originating from the same publication, so missing-link reconstruction is distinguished from temporal validation.
 
-The scripts are a consolidated research workflow, not a replacement for authorised institutional data access. VERIFY the database-dependent example on the specified software before relying on an end-to-end run. See VALIDATION.md for the completed checks and remaining verification.
+The scripts are a consolidated research workflow, not a replacement for authorised institutional data access. The principal analysis stages were tested on the included synthetic example, including the Neo4j-dependent stages. See VALIDATION.md for the completed checks, test environments and limitations.

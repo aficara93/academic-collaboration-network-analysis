@@ -13,6 +13,16 @@ This is a consolidated workflow prepared from original and revised analysis scri
 
 Offline test environment: Python 3.12; NetworkX 3.2.1; scikit-learn 1.7.0; numpy 2.3.5; pandas 2.2.3; scipy 1.17.0; matplotlib 3.10.8; openpyxl 3.1.5.
 
-## Still to verify before release
+## Neo4j synthetic example validation
 
-The original GDS-based experiments were carried out on the institutional environment during the manuscript revision. The consolidated import and fresh synthetic graph database workflow have **not** been executed end-to-end on a live Neo4j 5.12.0 / GDS 2.5.2 instance in this validation environment, including the GDS pipeline and FastRP section of the common-split experiment. The versions in requirements-neo4j.txt match the original computer. The proposed NumPy 1.x constraint is intended to keep compatibility with the historical PyArrow dependency; this environment was not used for the offline smoke tests. Run the database example before describing this package as fully validated. No claim is made that the fictional graph reproduces any real numerical result.
+On 20 December 2026, the author executed the consolidated workflow against a separate, freshly created Neo4j 5.12.0 database with GDS 2.5.2, using the original Python 3.10 environment (Graph Data Science Python client 1.8, Neo4j Python driver 5.14.0, NetworkX 3.2.1).
+
+- The graph construction completed and matched the synthetic input counts: 160 lecturers, 1,605 articles, 1,226 distinct CO_AUTHORED relationships, and 3,072 WROTE relationships. The heterogeneous institutional classification relationships were also imported.
+- The database audit, centrality computation, Louvain community detection and weight sensitivity analysis all completed successfully (as recorded in run_status.json). The undirected projection contained 160 nodes and 2,452 relationship representations.
+- The structural plots, community classification analysis and prediction input exports were generated. The community classification summary output was checked.
+- The GDS link prediction pipeline completed two runs for each of Logistic Regression, Multilayer Perceptron and Random Forest. All training, validation and test AUCPR summary values were finite.
+- The common-split comparison completed two runs for each of the seven prediction methods, using prediction inputs exported from the synthetic Neo4j graph. All AUROC, AUCPR and AP summary values were finite.
+
+## Scope of verification
+
+The principal offline and database-dependent analysis stages were tested on the synthetic data. These are execution checks, not a validation of predictive accuracy on the institutional dataset. The synthetic example is not intended to reproduce the numerical results of the manuscript. Full reproduction of those results requires authorised access to the original institutional data. The tests used existing working environments, not a fresh installation of every dependency on every platform; the version constraints in the requirements files document the intended environments.
