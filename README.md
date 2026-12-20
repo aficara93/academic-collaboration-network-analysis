@@ -1,6 +1,20 @@
-# Academic collaboration network analysis — reproducibility workflow
+# Structural and Predictive Analysis of Academic Collaboration Networks through Graph Data Science
 
-This package accompanies the manuscript “Structural and Predictive Analysis of Academic Collaboration Networks through Graph Data Science” (University of Messina case study). It consolidates the original preprocessing and graph construction scripts with the experiments performed for the revised manuscript.
+Reproducibility repository accompanying the manuscript submitted to *Scientometrics* (currently under revision).
+
+## Authors
+
+- Annamaria Ficara
+- Maria Fazio
+- Giuseppe Bonanno
+- Massimo Villari
+- Antonio Celesti
+
+University of Messina, Italy
+
+## Overview
+
+This repository provides source code, experimental configurations, and a synthetic dataset supporting the graph-based scientometric analysis of academic collaboration networks. Using the University of Messina as a case study, the workflow covers data preprocessing, knowledge graph construction, centrality analysis, community detection, and link prediction. It consolidates the original preprocessing and graph construction scripts with the experiments performed for the revised manuscript.
 
 **Data access and scope.** No UniME source records, personal identifiers, institutional exports, real graph dump, credentials or real per-person scores are included. The example is wholly fictional, generated deterministically by the supplied script. It has the same input schema and exercises the main workflow, but cannot reproduce the numerical results reported for UniME. Reproduction of those values requires authorised access to the original institutional data. Do not publicly redistribute the outputs generated from real data without the relevant authorisation.
 
