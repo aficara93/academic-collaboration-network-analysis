@@ -1,0 +1,16 @@
+{
+  "source_records": 3085,
+  "records_missing_author_id": 1,
+  "authors": 160,
+  "publications": 1605,
+  "authorship_relationships": 3072,
+  "AD_nodes": 5,
+  "ARF_nodes": 5,
+  "Area_nodes": 5,
+  "Dept_nodes": 4,
+  "author_discipline_relationships": 168,
+  "discipline_field_relationships": 5,
+  "field_area_relationships": 5,
+  "author_department_relationships": 135,
+  "authors_with_department": 134
+}

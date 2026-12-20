@@ -1,0 +1,6 @@
+-r requirements.txt
+# Versions confirmed on the computer used for the manuscript's GDS experiments.
+neo4j==5.14.0
+graphdatascience==1.8
+# Use NumPy 1.x with the historical PyArrow dependency.
+numpy>=1.24,<2
